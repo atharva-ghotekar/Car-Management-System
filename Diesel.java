@@ -1,17 +1,15 @@
-package shri.com.HomeWork;
-
 import java.util.Scanner;
 
-public class Disel implements Fuel {
+public class Diesel implements Fuel {
 	private int price;
 	private String name;
 	
 	
-	public Disel() {
+	public Diesel() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
-	public Disel(int price, String name) {
+	public Diesel(int price, String name) {
 		super();
 		this.price = price;
 		this.name = name;
@@ -30,7 +28,7 @@ public class Disel implements Fuel {
 	}
 	
 	public void fuelName(String fuelName) {
-		System.out.println("fuel is Disel"+fuelName);
+		System.out.println("fuel is Diesel"+fuelName);
 	}
 	
 	public void acept() {
@@ -51,7 +49,7 @@ public class Disel implements Fuel {
 	
 	@Override
 	public String toString() {
-		return "petrol [price=" + price + ", name=" + name + "]";
+		return "Petrol [price=" + price + ", name=" + name + "]";
 	}
 	
 	

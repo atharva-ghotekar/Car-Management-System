@@ -1,8 +1,5 @@
 
-package shri.com.HomeWork;
-
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
@@ -12,6 +9,7 @@ import java.util.Scanner;
 public class Car extends Vehical implements Comparable<Car>,Comparator<Car> {
 	
 
+    private static final Scanner INPUT = new Scanner(System.in);
 
     private int carno, manufacturedate;
 
@@ -57,6 +55,18 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car> {
     public void setFuel(Fuel fuel) {
         this.fuel = fuel;
     }
+
+    private static int readInt(String prompt) {
+        while (true) {
+            System.out.println(prompt);
+            String value = INPUT.nextLine().trim();
+            try {
+                return Integer.parseInt(value);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid whole number.");
+            }
+        }
+    }
     
     public static void sortCarPrice() {
 //		Collections.sort(c);
@@ -86,25 +96,16 @@ public String toString() {
 
 	@Override
     public void accept() {
-    	Scanner sc = new Scanner(System.in);
-
-
         System.out.println("Enter Car Name:");
-        setName(sc.nextLine());
+        setName(INPUT.nextLine());
 
         System.out.println("Enter Car Model:");
-        setModel(sc.nextLine());
+        setModel(INPUT.nextLine());
 
-        System.out.println("Enter Car Price:");
-        setPrice(sc.nextInt());
+        setPrice(readInt("Enter Car Price:"));
 
-        System.out.println("Enter Car No:");
-        setCarno(sc.nextInt());
-
-        System.out.println("Enter Car Manufacture Date:");
-        setManufacturedate(sc.nextInt());
-
-        sc.nextLine();
+        setCarno(readInt("Enter Car No:"));
+        setManufacturedate(readInt("Enter Car Manufacture Date:"));
 
         System.out.println("\nSelect Fuel:");
         System.out.println("1. Petrol");
@@ -112,17 +113,16 @@ public String toString() {
         System.out.println("3. CNG");
         
 
-        int choice = sc.nextInt();
-        sc.nextLine();
+        int choice = readInt("Enter Your Choice:");
 
         switch (choice) {
 
             case 1:
-                fuel = new petrol();
+                fuel = new Petrol();
                 break;
 
             case 2:
-                fuel = new Disel();
+                fuel = new Diesel();
                 break;
 
             case 3:
@@ -159,9 +159,6 @@ public String toString() {
     
 
     public static void addPro() {
-    	Scanner sc = new Scanner(System.in);
-
-
         Car car = new Car();
 
         car.accept();
@@ -181,11 +178,8 @@ public String toString() {
    
 
     public static void searchD() {
-    	Scanner sc = new Scanner(System.in);
-
-
         System.out.println("Enter Car Name:");
-        String n = sc.nextLine();
+        String n = INPUT.nextLine();
         Iterator<Car> itr= c.iterator();
         while(itr.hasNext()) {
         	Car car= itr.next();
@@ -201,9 +195,8 @@ public String toString() {
 
 
     public static void deleteD() {
-    	Scanner sc = new Scanner(System.in);
     	System.out.println("Enter name: ");
-    	String n= sc.nextLine();
+        String n = INPUT.nextLine();
     	Iterator<Car> itr= c.iterator();
     	while(itr.hasNext()) {
     		Car car= itr.next();
@@ -221,11 +214,8 @@ public String toString() {
     
 
     public static void updateD() {
-    	Scanner sc = new Scanner(System.in);
-
-
         System.out.println("Enter Car Name:");
-        String n = sc.nextLine();
+        String n = INPUT.nextLine();
 
         for (int i = 0; i < c.size(); i++) {
 
@@ -258,9 +248,8 @@ public String toString() {
 
 
     public static void showData() {
-    	  Scanner sc = new Scanner(System.in);
     	System.out.println("Enter name: ");
-    	String n= sc.nextLine();
+        String n = INPUT.nextLine();
     	for(Car c: c) {
     		if(n.equalsIgnoreCase(c.getName())) {
     			c.show();
@@ -274,9 +263,6 @@ public String toString() {
 
 
       public static void optionsCURD() {
-
-    Scanner sc = new Scanner(System.in);
-
     while (true) {
 
         System.out.println("\n===== CAR MANAGEMENT SYSTEM =====");
@@ -288,10 +274,7 @@ public String toString() {
         System.out.println("6. Exit");
         System.out.println("7. Sort Car By Price");
 
-        System.out.println("Enter Your Choice:");
-
-        int choice = sc.nextInt();
-        sc.nextLine();
+        int choice = readInt("Enter Your Choice:");
 
         switch (choice) {
 

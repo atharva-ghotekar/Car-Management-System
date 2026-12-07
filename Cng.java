@@ -1,5 +1,3 @@
-package shri.com.HomeWork;
-
 import java.util.Scanner;
 
 public class Cng implements Fuel {
@@ -50,7 +48,7 @@ public class Cng implements Fuel {
 	
 	@Override
 	public String toString() {
-		return "petrol [price=" + price + ", name=" + name + "]";
+		return "Petrol [price=" + price + ", name=" + name + "]";
 	}
 	
 	

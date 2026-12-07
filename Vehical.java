@@ -1,6 +1,3 @@
-package shri.com.HomeWork;
-
-
 public abstract class Vehical {
 
 	    private String name;
@@ -46,6 +43,3 @@ public abstract class Vehical {
 
 	    public abstract void show();
 	}
-
-
-
