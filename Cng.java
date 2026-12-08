@@ -31,7 +31,7 @@ public class Cng implements Fuel {
 		System.out.println("fuel is cng.."+fuelName);
 	}
 	
-	public void acept() {
+	public void accept() {
 		Scanner sc = new Scanner(System.in);
 
 		System.out.println("Enter name");
@@ -42,7 +42,7 @@ public class Cng implements Fuel {
 	
 	public void show() {
 		System.out.println("Name"+getName());
-		System.out.println("Price: "+getPrice());
+		System.out.println("CNG Price: "+getPrice());
 		
 	}
 	

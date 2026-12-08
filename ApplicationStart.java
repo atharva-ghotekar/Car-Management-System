@@ -1,6 +1,12 @@
 
 public class ApplicationStart {
     public static void main(String[] args) {
-        Car.optionsCURD();
+        //for without stream 
+        Car.optionsWithoutStram();
+        System.out.println();
+        Car.sortAscending();
+        Car.sortDesending();
+        //for stream oprations
+        Car.optionUsingStream();
     }
 }

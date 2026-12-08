@@ -31,7 +31,7 @@ public class Diesel implements Fuel {
 		System.out.println("fuel is Diesel"+fuelName);
 	}
 	
-	public void acept() {
+	public void accept() {
 		Scanner sc = new Scanner(System.in);
 
 	
